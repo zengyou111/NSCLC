@@ -1,0 +1,138 @@
+# NSCLC Configuration
+# Noise-Suppressed Contrastive Learning for Cross-Language Code Clone Detection
+
+# Device Configuration
+device: "cuda"  # "cuda" or "cpu"
+
+# Data Configuration
+data:
+  train_size: 1000
+  train_ratio: 0.6
+  val_ratio: 0.2
+  test_ratio: 0.2
+  max_sequence_length: 512
+  num_workers: 4
+  pin_memory: true
+
+# Dataset Paths
+datasets:
+  java_python: "../../../Datasets/code_pairs_java_python.jsonl"
+  cpp_python: "../../../Datasets/code_pairs_cpp_python.jsonl"
+  java_cpp: "../../../Datasets/code_pairs_java_c.jsonl"
+  java_cs: "../../../Datasets/code_pairs_java_cs.jsonl"
+
+# Encoder Model Paths
+encoders:
+  codebert_base: "../../../model/codebert-base/"
+  code_executor: "../../../model/codeExecutor/"
+  code_reviewer: "../../../model/codeReviewer/"
+  graphcodebert: "../../../model/graphCodeBert/"
+  longcoder_base: "../../../model/longcoder-base/"
+  unixcoder: "../../../model/unixcoder/"
+
+# Model Architecture
+model:
+  embedding_dim: 768
+  num_attention_heads: 8
+  num_attention_layers: 3
+  dropout_rate: 0.1
+  residual_weight: 0.2
+  contrast_enhancement_factor: 0.5
+
+# Classifier Architecture
+classifier:
+  mlp_hidden1: 256
+  mlp_hidden2: 64
+  rnn_hidden: 256
+  cnn_channels: 64
+  bilstm_hidden: 128
+  dropout_rate: 0.2
+
+# Contrastive Learning Parameters
+contrastive_learning:
+  epochs: 100
+  batch_size: 1
+  learning_rate: 3.0e-6
+  temperature: 0.2
+  patience: 5
+
+# Classifier Training Parameters
+classifier_training:
+  epochs: 50
+  batch_size: 64
+  learning_rate: 1.0e-4
+  patience: 5
+
+# Ablation Study Parameters
+ablation:
+  epochs: 60
+
+# Noise Robustness Test Parameters
+noise_test:
+  contrastive_epochs: 70
+  classifier_epochs: 40
+  noise_types:
+    - "synonym"
+    - "insertion"
+    - "swap"
+    - "deletion"
+  noise_ratios:
+    - 0.05
+    - 0.1
+    - 0.15
+    - 0.2
+
+# Temperature Analysis Parameters
+temperature_analysis:
+  epochs: 35
+  temperature_range:
+    - 0.1
+    - 0.2
+    - 0.3
+    - 0.5
+    - 0.7
+    - 1.0
+
+# Experiment Control
+experiment:
+  run_baseline_comparison: true
+  run_ablation_study: true
+  run_noise_robustness: true
+  run_temperature_analysis: true
+  generate_visualizations: true
+  random_seed: 42
+
+# Evaluation
+evaluation:
+  primary_metric: "f1_score"
+  metrics:
+    - "accuracy"
+    - "f1_score"
+    - "recall"
+    - "precision"
+    - "auc"
+
+# Output Configuration
+output:
+  dir: "./"
+  results_files:
+    baseline_comparison: "encoder_classifier_comparison_results.json"
+    best_config: "best_baseline_config.json"
+    complete_results: "complete_experiment_results.json"
+    experiment_report: "experiment_report.txt"
+  visualization_files:
+    encoder_comparison: "encoder_classifier_performance_comparison.png"
+    ablation_results: "ablation_study_results.png"
+    noise_robustness: "noise_robustness_results.png"
+    temperature_roc: "temperature_roc_curves.png"
+    ablation_roc: "ablation_roc_curves.png"
+
+# Visualization Parameters
+visualization:
+  figure_dpi: 600
+  figure_format: "png"
+
+# Logging
+logging:
+  level: "INFO"
+  log_interval: 10

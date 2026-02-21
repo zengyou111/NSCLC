@@ -1,0 +1,19 @@
+# NSCLC Dependencies
+# Noise-Suppressed Contrastive Learning for Cross-Language Code Clone Detection
+
+# Core dependencies
+torch>=1.10.0
+numpy>=1.21.0
+scikit-learn>=1.0.0
+
+# Transformers for pre-trained code models
+transformers>=4.20.0
+
+# Configuration
+pyyaml>=6.0
+
+# Visualization
+matplotlib>=3.5.0
+
+# Progress bar
+tqdm>=4.64.0
